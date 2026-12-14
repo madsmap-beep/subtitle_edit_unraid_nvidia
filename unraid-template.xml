@@ -8,7 +8,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/SubtitleEdit/subtitleedit</Support>
   <Project>https://github.com/SubtitleEdit/subtitleedit</Project>
-  <Overview>Subtitle Edit with browser-based VNC, browser audio, and NVIDIA GPU passthrough.</Overview>
+  <Overview>Subtitle Edit with browser-based VNC, browser audio, and NVIDIA GPU passthrough. For Portuguese (Portugal), set LANG to pt_PT.UTF-8 and KEYBOARD_LAYOUT to pt.</Overview>
   <Category>MediaApp:Video</Category>
   <WebUI>http://[IP]:[PORT:5800]/</WebUI>
   <ExtraParams>--gpus=all</ExtraParams>
@@ -25,4 +25,6 @@
   <Config Name="NVIDIA_DRIVER_CAPABILITIES" Target="NVIDIA_DRIVER_CAPABILITIES" Default="all" Description="NVIDIA driver capabilities" Type="Variable" Display="advanced" Required="false" Mask="false">all</Config>
   <Config Name="Unraid user ID" Target="USER_ID" Default="99" Description="Run as Unraid nobody (99); override to match media-file owner if needed" Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
   <Config Name="Unraid group ID" Target="GROUP_ID" Default="100" Description="Run as Unraid users (100); override to match media-file group if needed" Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+  <Config Name="Application locale" Target="LANG" Default="en_US.UTF-8" Description="Set to pt_PT.UTF-8 for Portuguese (Portugal)" Type="Variable" Display="always" Required="false" Mask="false">en_US.UTF-8</Config>
+  <Config Name="Keyboard layout" Target="KEYBOARD_LAYOUT" Default="us" Description="Set to pt for Portuguese (Portugal); use any supported XKB layout" Type="Variable" Display="always" Required="false" Mask="false">us</Config>
 </Container>

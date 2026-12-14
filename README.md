@@ -1,7 +1,10 @@
 # Subtitle Edit for Unraid (NVIDIA, VNC, and browser UI)
 
-The published image includes Subtitle Edit `v5.5.0-beta17`, its Linux runtime
-dependencies, and the jlesage browser desktop with VNC and browser audio.
+The published image includes Subtitle Edit `v5.5.0-rc5`, its Linux runtime
+dependencies, the OpenJDK 21 headless Java runtime, and the jlesage browser
+desktop with VNC and browser audio. The `java` command is available to plugins
+and other tools that need a Java runtime; `libXtst` is included for Java
+plugins that load AWT native libraries such as LanguageTool.
 GitHub Actions builds and publishes it to GitHub Container Registry whenever
 the `main` branch changes.
 
@@ -10,7 +13,7 @@ the `main` branch changes.
 Use the Unraid template at `unraid-template.xml`, or pull the prebuilt image:
 
 ```bash
-docker pull ghcr.io/madsmap-beep/subtitle_edit_unraid_nvidia:5.5.0-beta17
+docker pull ghcr.io/madsmap-beep/subtitle_edit_unraid_nvidia:5.5.0-rc5
 ```
 
 No local Docker build is required.
@@ -32,13 +35,28 @@ docker run -d \
   -v /mnt/user/appdata/subtitleedit:/config \
   -v /mnt/user/media:/data \
   --restart unless-stopped \
-  ghcr.io/madsmap-beep/subtitle_edit_unraid_nvidia:5.5.0-beta17
+  ghcr.io/madsmap-beep/subtitle_edit_unraid_nvidia:5.5.0-rc5
 ```
 
 Open `http://UNRAID-IP:3001/` for the browser desktop and audio.
 Traditional VNC clients can connect to `UNRAID-IP:5900`.
 Browser audio is streamed through the web UI on port 3001; **no extra audio
 port is needed**. Raw VNC clients do not carry audio.
+
+## Language and keyboard support
+
+The image includes UTF-8 locale data for all locales and XKB keyboard layouts.
+`LANG` controls the application locale; `KEYBOARD_LAYOUT` controls the desktop
+keyboard map. For Portuguese (Portugal), set both to:
+
+```text
+LANG=pt_PT.UTF-8
+KEYBOARD_LAYOUT=pt
+```
+
+In Unraid, configure these in the container's variables. For `docker run`, add
+`-e LANG=pt_PT.UTF-8 -e KEYBOARD_LAYOUT=pt`. Other XKB layouts can be selected
+with `KEYBOARD_LAYOUT` (for example, `us` or `fr`).
 
 `VNC_PASSWORD` is optional. If omitted or empty, VNC works without a password.
 VNC passwords are limited to eight characters. The browser interface is
@@ -73,7 +91,7 @@ operation is GPU-accelerated; the virtual desktop uses Xvfb for UI rendering.
 
 ## Published image
 
-GitHub Actions publishes `latest` and `5.5.0-beta17` tags to
+GitHub Actions publishes `latest` and `5.5.0-rc5` tags to
 `ghcr.io/madsmap-beep/subtitle_edit_unraid_nvidia`. If the package is private,
 make it public in the repository's **Packages** → **Package settings**.
 

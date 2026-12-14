@@ -1,14 +1,15 @@
 FROM jlesage/baseimage-gui:ubuntu-24.04-v4@sha256:e7c54da3446b4c65b6755bf00a874463c640a1f579f25bed99532051e81649ef
 
-ARG SUBTITLEEDIT_VERSION=5.5.0-beta17
-ARG SUBTITLEEDIT_SHA256=38a3ed9423dbccd8ef4987fccddf8fd2ead1bcc06ca8dbacd3935ab89291defb
+ARG SUBTITLEEDIT_VERSION=5.5.0-rc5
+ARG SUBTITLEEDIT_SHA256=3a83a7e10c9fd877253c78e726dc45bec999114d65d6bca200452d7d8f4d5674
 
 ENV WEB_AUDIO=1 \
     KEEP_APP_RUNNING=1 \
     DISPLAY_WIDTH=1920 \
     DISPLAY_HEIGHT=1080 \
     NVIDIA_VISIBLE_DEVICES=all \
-    NVIDIA_DRIVER_CAPABILITIES=all
+    NVIDIA_DRIVER_CAPABILITIES=all \
+    KEYBOARD_LAYOUT=us
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -39,7 +40,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libicu74 \
         libmpv2 \
         libsm6 \
+        libxtst6 \
+        locales-all \
         mpv \
+        openjdk-21-jre-headless \
+        x11-xkb-utils \
+        xkb-data \
     && mpv_library="$(ldconfig -p | awk '/libmpv\.so\.[0-9]+/{print $NF; exit}')" \
     && test -n "$mpv_library" \
     && ln -s "$(basename "$mpv_library")" "$(dirname "$mpv_library")/libmpv.so" \

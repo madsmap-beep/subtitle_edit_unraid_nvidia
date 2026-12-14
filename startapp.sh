@@ -5,6 +5,8 @@ runtime_dir="$(mktemp -d /tmp/subtitleedit-portal.XXXXXX)"
 export XDG_RUNTIME_DIR="$runtime_dir"
 export XDG_CURRENT_DESKTOP=GNOME
 
+setxkbmap -layout "${KEYBOARD_LAYOUT:-us}"
+
 if ! getent passwd "$(id -u)" >/dev/null 2>&1; then
     printf 'app:x:%s:%s:app:%s:/usr/sbin/nologin\n' "$(id -u)" "$(id -g)" "${HOME:-/tmp}" > "$runtime_dir/passwd"
     printf 'app:x:%s:\n' "$(id -g)" > "$runtime_dir/group"
